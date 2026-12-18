@@ -1,0 +1,309 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastUpdated": "2026-12-18",
+  "exams": [
+    {
+      "id": "SSC_CGL_2024",
+      "code": "SSC CGL",
+      "name": {
+        "en": "SSC CGL Tier-1 (2024)",
+        "hi": "एसएससी सीजीएल टियर-1 (2024)"
+      },
+      "shifts": [
+        {
+          "id": "CGL_2024_09SEP_S1",
+          "date": "2024-09-09",
+          "shiftNumber": 1,
+          "label": {
+            "en": "09 Sep 2024 • Shift 1 (09:00 AM)",
+            "hi": "09 सितंबर 2024 • शिफ्ट 1 (सुबह 09:00)"
+          }
+        },
+        {
+          "id": "CGL_2024_09SEP_S2",
+          "date": "2024-09-09",
+          "shiftNumber": 2,
+          "label": {
+            "en": "09 Sep 2024 • Shift 2 (12:30 PM)",
+            "hi": "09 सितंबर 2024 • शिफ्ट 2 (दोपहर 12:30)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SSC_CHSL_2024",
+      "code": "SSC CHSL",
+      "name": {
+        "en": "SSC CHSL Tier-1 (2024)",
+        "hi": "एसएससी सीएचएसएल टियर-1 (2024)"
+      },
+      "shifts": [
+        {
+          "id": "CHSL_2024_02JUL_S1",
+          "date": "2024-07-02",
+          "shiftNumber": 1,
+          "label": {
+            "en": "02 Jul 2024 • Shift 1 (09:00 AM)",
+            "hi": "02 जुलाई 2024 • शिफ्ट 1 (सुबह 09:00)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SSC_MTS_2024",
+      "code": "SSC MTS",
+      "name": {
+        "en": "SSC MTS & Havaldar (2024)",
+        "hi": "एसएससी एमटीएस एवं हवलदार (2024)"
+      },
+      "shifts": [
+        {
+          "id": "MTS_2024_14OCT_S3",
+          "date": "2024-10-14",
+          "shiftNumber": 3,
+          "label": {
+            "en": "14 Oct 2024 • Shift 3 (04:00 PM)",
+            "hi": "14 अक्टूबर 2024 • शिफ्ट 3 (शाम 04:00)"
+          }
+        }
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "QUANT",
+      "name": {
+        "en": "Quantitative Aptitude",
+        "hi": "संख्यात्मक अभियोग्यता (गणित)"
+      }
+    },
+    {
+      "id": "REASONING",
+      "name": {
+        "en": "General Intelligence & Reasoning",
+        "hi": "सामान्य बुद्धिमत्ता एवं तर्कशक्ति"
+      }
+    },
+    {
+      "id": "ENGLISH",
+      "name": {
+        "en": "English Comprehension",
+        "hi": "अंग्रेजी भाषा एवं बोध"
+      }
+    },
+    {
+      "id": "GS",
+      "name": {
+        "en": "General Awareness",
+        "hi": "सामान्य जागरूकता (GS)"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q_CGL_001",
+      "examId": "SSC_CGL_2024",
+      "shiftId": "CGL_2024_09SEP_S1",
+      "subjectId": "QUANT",
+      "topic": {
+        "en": "Algebra • Reciprocal Identities",
+        "hi": "बीजगणित • व्युत्क्रम सर्वसमिकाएँ"
+      },
+      "difficulty": "Moderate",
+      "idealTimeSec": 35,
+      "questionText": {
+        "en": "If x + (1/x) = 5, find the value of x³ + (1/x³).",
+        "hi": "यदि x + (1/x) = 5 है, तो x³ + (1/x³) का मान ज्ञात कीजिए।"
+      },
+      "options": {
+        "en": [
+          "110",
+          "125",
+          "140",
+          "115"
+        ],
+        "hi": [
+          "110",
+          "125",
+          "140",
+          "115"
+        ]
+      },
+      "correctIndex": 0,
+      "solutions": {
+        "basicMethod": {
+          "en": "Cubing both sides of x + 1/x = 5 gives x³ + 1/x³ + 3(x)(1/x)(x + 1/x) = 125 => x³ + 1/x³ + 3(5) = 125 => x³ + 1/x³ = 110.",
+          "hi": "x + 1/x = 5 के दोनों पक्षों का घन करने पर: x³ + 1/x³ + 3(5) = 125 => x³ + 1/x³ = 110।"
+        },
+        "shortcutMethod": {
+          "en": "Direct Identity: If x + 1/x = k, then x³ + 1/x³ = k³ - 3k = 5³ - 3(5) = 125 - 15 = 110.",
+          "hi": "सीधी ट्रिक: यदि x + 1/x = k, तो x³ + 1/x³ = k³ - 3k = 125 - 15 = 110।"
+        }
+      }
+    },
+    {
+      "id": "Q_CGL_002",
+      "examId": "SSC_CGL_2024",
+      "shiftId": "CGL_2024_09SEP_S1",
+      "subjectId": "GS",
+      "topic": {
+        "en": "Indian Polity • Fundamental Rights",
+        "hi": "भारतीय राजव्यवस्था • मौलिक अधिकार"
+      },
+      "difficulty": "Easy",
+      "idealTimeSec": 20,
+      "questionText": {
+        "en": "Which Article of the Constitution of India guarantees Protection of Life and Personal Liberty?",
+        "hi": "भारत के संविधान का कौन सा अनुच्छेद प्राण और दैहिक स्वतंत्रता के संरक्षण की गारंटी देता है?"
+      },
+      "options": {
+        "en": [
+          "Article 19",
+          "Article 21",
+          "Article 24",
+          "Article 32"
+        ],
+        "hi": [
+          "अनुच्छेद 19",
+          "अनुच्छेद 21",
+          "अनुच्छेद 24",
+          "अनुच्छेद 32"
+        ]
+      },
+      "correctIndex": 1,
+      "solutions": {
+        "basicMethod": {
+          "en": "Article 21 under Part III states that no person shall be deprived of his life or personal liberty except according to procedure established by law.",
+          "hi": "भाग III के अंतर्गत अनुच्छेद 21 कहता है कि किसी भी व्यक्ति को विधि द्वारा स्थापित प्रक्रिया के अतिरिक्त उसके प्राण या दैहिक स्वतंत्रता से वंचित नहीं किया जाएगा।"
+        },
+        "shortcutMethod": {
+          "en": "Eliminate: Art 19 = Freedoms, Art 24 = Child Labour, Art 32 = Writs. Hence Article 21.",
+          "hi": "विकल्प हटाएँ: अनु. 19 = स्वतंत्रता, अनु. 24 = बाल श्रम, अनु. 32 = रिट। अतः अनुच्छेद 21 सही है।"
+        }
+      }
+    },
+    {
+      "id": "Q_CGL_003",
+      "examId": "SSC_CGL_2024",
+      "shiftId": "CGL_2024_09SEP_S2",
+      "subjectId": "REASONING",
+      "topic": {
+        "en": "Number Series",
+        "hi": "संख्या श्रृंखला"
+      },
+      "difficulty": "Moderate",
+      "idealTimeSec": 30,
+      "questionText": {
+        "en": "Select the number that will replace the question mark (?) in the series: 7, 15, 32, 67, ?",
+        "hi": "निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर आने वाली संख्या का चयन कीजिए: 7, 15, 32, 67, ?"
+      },
+      "options": {
+        "en": [
+          "134",
+          "138",
+          "136",
+          "140"
+        ],
+        "hi": [
+          "134",
+          "138",
+          "136",
+          "140"
+        ]
+      },
+      "correctIndex": 1,
+      "solutions": {
+        "basicMethod": {
+          "en": "Pattern: 7×2 + 1 = 15; 15×2 + 2 = 32; 32×2 + 3 = 67; 67×2 + 4 = 138.",
+          "hi": "पैटर्न: 7×2 + 1 = 15; 15×2 + 2 = 32; 32×2 + 3 = 67; 67×2 + 4 = 138।"
+        },
+        "shortcutMethod": {
+          "en": "Unit digit check: (7×2) + 4 = 14 + 4 = 18 (ends in 8) -> 138.",
+          "hi": "इकाई अंक जाँच: (7×2) + 4 = 18 (अंत में 8) -> 138।"
+        }
+      }
+    },
+    {
+      "id": "Q_CHSL_001",
+      "examId": "SSC_CHSL_2024",
+      "shiftId": "CHSL_2024_02JUL_S1",
+      "subjectId": "ENGLISH",
+      "topic": {
+        "en": "One-Word Substitution",
+        "hi": "वाक्यांश के लिए एक शब्द (OWS)"
+      },
+      "difficulty": "Easy",
+      "idealTimeSec": 20,
+      "questionText": {
+        "en": "Select the most appropriate one-word substitution for: 'A person who is indifferent to pleasure or pain'.",
+        "hi": "'A person who is indifferent to pleasure or pain' (सुख-दुःख से उदासीन व्यक्ति) के लिए उपयुक्त एक शब्द चुनें।"
+      },
+      "options": {
+        "en": [
+          "Stoic",
+          "Cynic",
+          "Ascetic",
+          "Altruist"
+        ],
+        "hi": [
+          "Stoic",
+          "Cynic",
+          "Ascetic",
+          "Altruist"
+        ]
+      },
+      "correctIndex": 0,
+      "solutions": {
+        "basicMethod": {
+          "en": "Stoic refers to a person who endures pain or hardship without showing feelings or complaining.",
+          "hi": "Stoic का अर्थ वह व्यक्ति है जो सुख और दुःख दोनों में समान रहता है।"
+        },
+        "shortcutMethod": {
+          "en": "Keyword link: 'Indifferent to pleasure/pain' = Stoic (frequent SSC PYQ).",
+          "hi": "कीवर्ड: सुख-दुःख से उदासीन = Stoic।"
+        }
+      }
+    },
+    {
+      "id": "Q_MTS_001",
+      "examId": "SSC_MTS_2024",
+      "shiftId": "MTS_2024_14OCT_S3",
+      "subjectId": "QUANT",
+      "topic": {
+        "en": "Percentage • Successive Change",
+        "hi": "प्रतिशत • क्रमिक परिवर्तन"
+      },
+      "difficulty": "Easy",
+      "idealTimeSec": 25,
+      "questionText": {
+        "en": "If the price of an article is increased by 20% and then decreased by 20%, what is the net percentage change?",
+        "hi": "यदि किसी वस्तु के मूल्य में पहले 20% की वृद्धि की जाती है और फिर 20% की कमी की जाती है, तो शुद्ध प्रतिशत परिवर्तन क्या होगा?"
+      },
+      "options": {
+        "en": [
+          "4% decrease",
+          "No change",
+          "4% increase",
+          "2% decrease"
+        ],
+        "hi": [
+          "4% की कमी",
+          "कोई परिवर्तन नहीं",
+          "4% की वृद्धि",
+          "2% की कमी"
+        ]
+      },
+      "correctIndex": 0,
+      "solutions": {
+        "basicMethod": {
+          "en": "Let initial price = 100. After +20% = 120. After -20% of 120 (= 24) = 96. Net change = 4% decrease.",
+          "hi": "माना प्रारंभिक मूल्य = 100। +20% के बाद = 120। 120 का 20% (24) घटाने पर = 96। शुद्ध 4% की कमी।"
+        },
+        "shortcutMethod": {
+          "en": "Equal +x% and -x% always yields (x²/100)% loss = 400/100 = 4% decrease.",
+          "hi": "समान +x% और -x% पर हमेशा (x²/100)% हानि होती है = 4% कमी।"
+        }
+      }
+    }
+  ]
+}

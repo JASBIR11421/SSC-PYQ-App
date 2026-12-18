@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC PYQ App — Performance Trends &amp; Calculation Booster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/performance.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="btn-ghost" id="btn-nav-back" aria-label="Previous">
+          &larr; <span data-i18n="nav_back">Previous</span>
+        </button>
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <div class="brand-logo">SSC</div>
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="app_title">SSC PYQ Portal</span>
+            <span class="brand-sub" data-i18n="perf_mode_subtitle">Trends, Analytics &amp; Calculation Booster</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="module-tabs" role="tablist" aria-label="Performance and Speed Modules">
+          <button type="button" class="nav-pill active" role="tab" aria-selected="true" data-tab="trends" id="tab-btn-trends" data-i18n="tab_perf_trends">Trends &amp; History</button>
+          <button type="button" class="nav-pill" role="tab" aria-selected="false" data-tab="booster" id="tab-btn-booster" data-i18n="tab_calc_booster">Calc Booster</button>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="perf-booster-root">
+    <section class="perf-workspace" id="panel-trends" role="tabpanel" aria-labelledby="tab-btn-trends">
+      <div class="perf-toolbar-card">
+        <div class="toolbar-copy">
+          <h1 class="section-main-title" data-i18n="perf_heading">Longitudinal Performance Trends &amp; Exam Readiness</h1>
+          <p class="section-sub-copy" data-i18n="perf_subheading">Track SSC mock score trajectories (+2 / -0.50), accuracy progression, speed pace, and topic mastery across attempts.</p>
+        </div>
+        <div class="toolbar-controls">
+          <select id="perf-exam-filter" class="filter-select" aria-label="Filter by SSC Exam">
+            <option value="ALL">All SSC Exams</option>
+            <option value="SSC_CGL_2024">SSC CGL</option>
+            <option value="SSC_CHSL_2024">SSC CHSL</option>
+            <option value="SSC_MTS_2024">SSC MTS</option>
+          </select>
+          <button type="button" class="btn-secondary" id="btn-seed-demo" data-i18n="btn_load_sample">Load Sample Trend Data</button>
+          <button type="button" class="btn-primary-solid" id="btn-jump-booster" data-i18n="btn_open_booster">Launch Calc Booster &rarr;</button>
+        </div>
+      </div>
+      <div class="perf-kpi-grid">
+        <article class="kpi-card primary">
+          <span class="kpi-label" data-i18n="perf_kpi_avg_score">Average Net Score</span>
+          <strong class="kpi-value" id="perf-avg-score">0.00</strong>
+          <span class="kpi-sub" id="perf-score-delta">Best: 0.00 &bull; 0 Attempts</span>
+        </article>
+        <article class="kpi-card success">
+          <span class="kpi-label" data-i18n="perf_kpi_accuracy">Cumulative Accuracy</span>
+          <strong class="kpi-value" id="perf-avg-accuracy">0.0%</strong>
+          <span class="kpi-sub" id="perf-accuracy-trend">Target: &ge; 85.0% for Tier-1</span>
+        </article>
+        <article class="kpi-card info">
+          <span class="kpi-label" data-i18n="perf_kpi_pace">Average Speed / Q</span>
+          <strong class="kpi-value" id="perf-avg-pace">0s</strong>
+          <span class="kpi-sub" id="perf-pace-status">SSC Tier-1 Benchmark: 36s / Q</span>
+        </article>
+        <article class="kpi-card accent">
+          <span class="kpi-label" data-i18n="perf_kpi_streak">Booster Best &amp; Streak</span>
+          <strong class="kpi-value" id="perf-booster-best">0 pts</strong>
+          <span class="kpi-sub" id="perf-booster-meta">0 Drills Completed</span>
+        </article>
+      </div>
+      <div class="charts-grid">
+        <section class="panel-card" aria-labelledby="score-chart-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="score-chart-title" data-i18n="chart_score_title">Score &amp; Accuracy Trajectory</h2>
+              <span class="panel-hint" data-i18n="chart_score_hint">Chronological normalized percentage &amp; net score across tests</span>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="dot score"></i> <span data-i18n="legend_score">Score %</span></span>
+              <span class="legend-item"><i class="dot acc"></i> <span data-i18n="legend_acc">Accuracy %</span></span>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="trend-svg-container" role="img" aria-label="Score and accuracy line chart"></div>
+        </section>
+        <section class="panel-card" aria-labelledby="subject-mastery-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="subject-mastery-title" data-i18n="chart_subject_title">Subject-Wise Cumulative Mastery</h2>
+              <span class="panel-hint" data-i18n="chart_subject_hint">Accuracy &amp; average solve time across SSC Tier-1 sections</span>
+            </div>
+          </div>
+          <div class="subject-mastery-list" id="subject-mastery-list"></div>
+        </section>
+      </div>
+      <section class="panel-card" aria-labelledby="history-table-title">
+        <div class="panel-header">
+          <div>
+            <h2 id="history-table-title" data-i18n="history_log_title">Attempt History &amp; Scorecard Log</h2>
+            <span class="panel-hint" data-i18n="history_log_hint">Click any attempt to inspect Dual-Approach Solutions in Analysis view</span>
+          </div>
+          <button type="button" class="btn-ghost-danger" id="btn-clear-history" data-i18n="btn_clear_history">Clear History</button>
+        </div>
+        <div class="table-responsive">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th data-i18n="col_date">Date</th>
+                <th data-i18n="col_exam_shift">Exam &amp; Shift</th>
+                <th data-i18n="col_score">Net Score</th>
+                <th data-i18n="col_accuracy">Accuracy</th>
+                <th data-i18n="col_time">Avg Pace</th>
+                <th data-i18n="col_action">Review</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section class="booster-workspace" id="panel-booster" role="tabpanel" aria-labelledby="tab-btn-booster" hidden>
+      <div class="booster-subnav-card">
+        <div class="subnav-pills" role="group" aria-label="Calculation Booster Mode">
+          <button type="button" class="sub-pill active" data-subview="drill" id="btn-sub-drill" data-i18n="sub_speed_drill">60s Rapid Fire Drill</button>
+          <button type="button" class="sub-pill" data-subview="cheatsheet" id="btn-sub-cheatsheet" data-i18n="sub_cheat_sheets">Tables, Squares &amp; Fraction Values</button>
+        </div>
+        <div class="drill-records-strip">
+          <span class="record-badge" id="booster-pb-badge">Personal Best: 0</span>
+          <span class="record-badge streak" id="booster-max-streak-badge">Max Streak: 0x</span>
+        </div>
+      </div>
+      <div class="drill-layout" id="booster-drill-view">
+        <article class="drill-arena-card">
+          <div class="drill-config-bar">
+            <label class="config-field">
+              <span data-i18n="drill_category_label">Drill Focus</span>
+              <select id="drill-category-select" class="filter-select">
+                <option value="MIXED">Mixed SSC Quant Speed</option>
+                <option value="TABLES">Multiplication Tables (12–30)</option>
+                <option value="SQUARES_CUBES">Squares (1–40) &amp; Cubes (1–20)</option>
+                <option value="FRACTIONS">Percentage &harr; Fraction Values</option>
+                <option value="SIMPLIFICATION">Vedic Simplification &amp; Digital Sum</option>
+              </select>
+            </label>
+            <label class="config-field">
+              <span data-i18n="drill_duration_label">Timer</span>
+              <select id="drill-duration-select" class="filter-select">
+                <option value="60">60 Seconds</option>
+                <option value="90">90 Seconds</option>
+                <option value="120">120 Seconds</option>
+              </select>
+            </label>
+            <button type="button" class="btn-primary-solid" id="btn-start-drill" data-i18n="btn_start_drill">Start Speed Drill</button>
+          </div>
+          <div class="drill-hud-grid">
+            <div class="hud-box timer"><span class="hud-label" data-i18n="hud_time_left">Time Left</span><strong class="hud-val" id="drill-timer-val">60s</strong></div>
+            <div class="hud-box score"><span class="hud-label" data-i18n="hud_score">Drill Score</span><strong class="hud-val" id="drill-score-val">0</strong></div>
+            <div class="hud-box streak"><span class="hud-label" data-i18n="hud_streak">Combo Streak</span><strong class="hud-val" id="drill-streak-val">0x</strong></div>
+            <div class="hud-box speed"><span class="hud-label" data-i18n="hud_qpm">Speed (Q/min)</span><strong class="hud-val" id="drill-qpm-val">0.0</strong></div>
+          </div>
+          <div class="drill-prompt-stage" id="drill-prompt-stage">
+            <span class="prompt-tag" id="drill-topic-tag">SSC Quant Mental Math</span>
+            <div class="drill-expression" id="drill-expression" aria-live="polite">Press "Start Speed Drill" to begin</div>
+            <p class="drill-trick-hint" id="drill-trick-hint"></p>
+            <form class="drill-answer-form" id="drill-answer-form" autocomplete="off">
+              <input type="text" inputmode="decimal" id="drill-answer-input" class="drill-input" placeholder="Type answer & press Enter..." disabled aria-label="Calculation answer" />
+              <button type="submit" class="btn-primary-solid" id="btn-submit-answer" disabled data-i18n="btn_submit">Submit</button>
+              <button type="button" class="btn-secondary" id="btn-skip-drill" disabled data-i18n="btn_skip">Skip</button>
+            </form>
+            <div class="drill-feedback-strip" id="drill-feedback-strip" aria-live="polite"></div>
+          </div>
+          <div class="drill-summary-banner" id="drill-summary-banner" hidden>
+            <h3 id="drill-summary-title">Drill Complete!</h3>
+            <p id="drill-summary-stats"></p>
+            <button type="button" class="btn-primary-solid" id="btn-restart-drill" data-i18n="btn_play_again">Run Another Sprint</button>
+          </div>
+        </article>
+        <aside class="panel-card drill-history-aside">
+          <div class="panel-header"><h2 data-i18n="drill_recent_title">Recent Speed Sprints</h2></div>
+          <ul class="sprint-list" id="drill-sprint-list"></ul>
+        </aside>
+      </div>
+      <div class="cheatsheet-layout" id="booster-cheatsheet-view" hidden>
+        <div class="cheatsheet-controls">
+          <div class="sheet-tabs" role="group" aria-label="Reference Sheet Filter">
+            <button type="button" class="sheet-btn active" data-sheet="fractions" data-i18n="sheet_fractions">Percentage &harr; Fraction</button>
+            <button type="button" class="sheet-btn" data-sheet="squares" data-i18n="sheet_squares">Squares (1–40) &amp; Cubes (1–20)</button>
+            <button type="button" class="sheet-btn" data-sheet="tables" data-i18n="sheet_tables">Prime Tables (13–29)</button>
+            <button type="button" class="sheet-btn" data-sheet="triplets" data-i18n="sheet_triplets">Pythagorean Triplets &amp; Tricks</button>
+          </div>
+          <label class="toggle-hide-label">
+            <input type="checkbox" id="chk-hide-answers" />
+            <span data-i18n="chk_memory_mode">Active Recall Mode (Hide Values — Hover/Tap to Reveal)</span>
+          </label>
+        </div>
+        <div class="cheatsheet-grid" id="cheatsheet-grid"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/performanceBooster.js"></script>
+</body>
+</html>

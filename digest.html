@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC PYQ Portal — Daily Current Affairs &amp; PYQ Vocabulary Digest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/digest.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="btn-ghost" id="btn-nav-back" aria-label="Previous">
+          &larr; <span data-i18n="nav_back">Previous</span>
+        </button>
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <div class="brand-logo">SSC</div>
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="app_title">SSC PYQ Portal</span>
+            <span class="brand-sub" data-i18n="digest_mode_subtitle">Daily Current Affairs &amp; PYQ Vocab Digest</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="module-tabs" role="tablist" aria-label="Daily Digest Modules">
+          <button type="button" class="nav-pill active" role="tab" aria-selected="true" data-tab="ca" id="tab-btn-ca" data-i18n="tab_ca_feed">Current Affairs</button>
+          <button type="button" class="nav-pill" role="tab" aria-selected="false" data-tab="vocab" id="tab-btn-vocab" data-i18n="tab_vocab_digest">PYQ Vocab (10)</button>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="container" id="digest-module-root">
+    <section class="digest-hero-banner" aria-label="Daily Study Streak and Progress">
+      <div class="digest-hero-copy">
+        <span class="eyebrow-pill" id="digest-edition-pill">SSC CGL &bull; CHSL &bull; CPO &bull; MTS EDITION</span>
+        <h1 data-i18n="digest_hero_title">Daily Current Affairs Feed &amp; PYQ Vocabulary Digest</h1>
+        <p data-i18n="digest_hero_desc">Curated Hindu &amp; PIB exam-relevant capsules with a 5-minute TCS-pattern quiz, paired with 10 high-frequency SSC PYQ words, OWS, idioms, and active-recall flashcards.</p>
+      </div>
+      <div class="digest-kpi-strip">
+        <div class="digest-kpi-box">
+          <span class="digest-kpi-label" data-i18n="kpi_ca_read">CA Capsules Read</span>
+          <strong class="digest-kpi-val" id="kpi-ca-read">0 / 6</strong>
+        </div>
+        <div class="digest-kpi-box">
+          <span class="digest-kpi-label" data-i18n="kpi_ca_quiz">5-Min Quiz Best</span>
+          <strong class="digest-kpi-val" id="kpi-ca-quiz">--</strong>
+        </div>
+        <div class="digest-kpi-box">
+          <span class="digest-kpi-label" data-i18n="kpi_vocab_mastered">Vocab Mastered</span>
+          <strong class="digest-kpi-val" id="kpi-vocab-mastered">0 / 10</strong>
+        </div>
+        <div class="digest-kpi-box">
+          <span class="digest-kpi-label" data-i18n="kpi_bookmarks">Saved Revision</span>
+          <strong class="digest-kpi-val" id="kpi-bookmarks">0</strong>
+        </div>
+      </div>
+    </section>
+    <section class="digest-workspace" id="panel-ca" role="tabpanel" aria-labelledby="tab-btn-ca">
+      <div class="digest-toolbar-card">
+        <div class="toolbar-filters">
+          <div class="date-selector-wrap">
+            <label for="ca-date-select" class="sr-only" data-i18n="lbl_edition_date">Edition Date</label>
+            <select id="ca-date-select" class="filter-select" aria-label="Select Current Affairs Date"></select>
+          </div>
+          <div class="category-pills" id="ca-category-pills" role="group" aria-label="Filter Current Affairs by Category"></div>
+        </div>
+        <div class="toolbar-actions">
+          <label class="toggle-chip">
+            <input type="checkbox" id="chk-ca-bookmarked-only" />
+            <span data-i18n="filter_bookmarked">Bookmarked Only</span>
+          </label>
+          <button type="button" class="btn-primary-solid" id="btn-launch-ca-quiz">
+            &#9889; <span data-i18n="btn_start_ca_quiz">5-Min CA Quiz (6 Qs)</span>
+          </button>
+        </div>
+      </div>
+      <section class="ca-quiz-drawer" id="ca-quiz-drawer" hidden aria-label="5-Minute Current Affairs Quiz">
+        <div class="ca-quiz-header">
+          <div>
+            <span class="badge-exam" data-i18n="ca_quiz_badge">5-MIN RAPID REVISION QUIZ</span>
+            <h2 id="ca-quiz-title">Daily Current Affairs Quick Check (+2 / -0.50)</h2>
+          </div>
+          <div class="ca-quiz-controls">
+            <span class="quiz-timer-pill" id="ca-quiz-timer">05:00</span>
+            <span class="quiz-score-pill" id="ca-quiz-score">Score: 0.00</span>
+            <button type="button" class="btn-ghost" id="btn-close-ca-quiz" data-i18n="btn_close_quiz">Close</button>
+          </div>
+        </div>
+        <div id="ca-quiz-body" class="ca-quiz-body"></div>
+      </section>
+      <div class="ca-feed-grid" id="ca-feed-grid" aria-live="polite"></div>
+    </section>
+    <section class="digest-workspace" id="panel-vocab" role="tabpanel" aria-labelledby="tab-btn-vocab" hidden>
+      <div class="digest-toolbar-card">
+        <div class="toolbar-filters">
+          <div class="category-pills" id="vocab-type-pills" role="group" aria-label="Filter Vocabulary by SSC Type"></div>
+          <div class="search-input-wrap">
+            <input type="search" id="vocab-search-input" class="filter-input" placeholder="Search word, idiom, Hindi meaning..." aria-label="Search vocabulary" />
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <label class="toggle-chip">
+            <input type="checkbox" id="chk-vocab-recall-mode" />
+            <span data-i18n="toggle_active_recall">Active Recall (Hide Meanings)</span>
+          </label>
+          <button type="button" class="btn-secondary" id="btn-vocab-drill">
+            &#127919; <span data-i18n="btn_vocab_quiz">Vocab Mini-Test</span>
+          </button>
+        </div>
+      </div>
+      <section class="ca-quiz-drawer" id="vocab-quiz-drawer" hidden aria-label="Daily PYQ Vocabulary Mini-Test">
+        <div class="ca-quiz-header">
+          <div>
+            <span class="badge-subject" data-i18n="vocab_quiz_badge">SSC ENGLISH PYQ DRILL</span>
+            <h2 id="vocab-quiz-title">10-Word Daily Vocabulary Check</h2>
+          </div>
+          <div class="ca-quiz-controls">
+            <span class="quiz-score-pill" id="vocab-quiz-score">Score: 0.00</span>
+            <button type="button" class="btn-ghost" id="btn-close-vocab-quiz" data-i18n="btn_close_quiz">Close</button>
+          </div>
+        </div>
+        <div id="vocab-quiz-body" class="ca-quiz-body"></div>
+      </section>
+      <div class="vocab-cards-grid" id="vocab-cards-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <script type="module" src="js/digestModule.js"></script>
+</body>
+</html>

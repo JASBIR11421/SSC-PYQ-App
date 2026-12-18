@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC PYQ App — Detailed Analysis &amp; Dual-Approach Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/analysis.css" />
+</head>
+<body>
+  <header class="topbar no-print" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="btn-ghost" id="btn-nav-back" aria-label="Previous">
+          &larr; <span data-i18n="nav_back">Previous</span>
+        </button>
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <div class="brand-logo">SSC</div>
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="app_title">SSC PYQ Portal</span>
+            <span class="brand-sub" data-i18n="analysis_mode_subtitle">Detailed Scorecard &amp; Dual Solutions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="btn-pdf-export" id="btn-download-pdf" aria-label="Download PDF Report">
+          <span class="pdf-icon" aria-hidden="true">&#128196;</span>
+          <span data-i18n="btn_download_pdf">Download PDF Report</span>
+        </button>
+
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="analysis-module-root">
+    <section class="analysis-workspace" id="analysis-view" aria-label="Detailed Performance Analysis">
+      <!-- Print-only Official Report Masthead -->
+      <div class="print-report-header">
+        <div class="print-brand-row">
+          <div>
+            <strong>SSC PYQ Portal &mdash; Official Performance &amp; Solution Report</strong>
+            <div class="print-sub" id="print-report-meta">Generated on --</div>
+          </div>
+          <div class="print-scheme-tag">Marking Scheme: +2.00 Correct | -0.50 Wrong | 0.00 Skipped</div>
+        </div>
+      </div>
+
+      <!-- Attempt Selector & Action Toolbar -->
+      <div class="analysis-toolbar-card no-print">
+        <div class="toolbar-left">
+          <label for="analysis-attempt-select" class="toolbar-label" data-i18n="analysis_select_attempt">Select Test Attempt</label>
+          <select id="analysis-attempt-select" class="attempt-select" aria-label="Select Test Attempt"></select>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-secondary" id="btn-retake-test">
+            &#8635; <span data-i18n="btn_retake_test">Re-Attempt Set</span>
+          </button>
+          <button type="button" class="btn-primary-solid" id="btn-download-pdf-inline">
+            &#128196; <span data-i18n="btn_download_pdf">Download PDF Report</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Executive Scorecard & Time KPI Strip -->
+      <div class="analysis-hero-grid" id="analysis-kpi-grid">
+        <article class="kpi-card primary">
+          <span class="kpi-label" data-i18n="kpi_net_score">Net SSC Score</span>
+          <strong class="kpi-value" id="kpi-net-score">0.00 / 0.00</strong>
+          <span class="kpi-sub" id="kpi-score-pct">0.0% Score</span>
+        </article>
+
+        <article class="kpi-card success">
+          <span class="kpi-label" data-i18n="kpi_accuracy">Accuracy Rate</span>
+          <strong class="kpi-value" id="kpi-accuracy">0.0%</strong>
+          <span class="kpi-sub" id="kpi-attempt-ratio">0 / 0 Attempted</span>
+        </article>
+
+        <article class="kpi-card info">
+          <span class="kpi-label" data-i18n="kpi_time_efficiency">Time &amp; Pace</span>
+          <strong class="kpi-value" id="kpi-total-time">00:00</strong>
+          <span class="kpi-sub" id="kpi-avg-time">Avg 0s / question</span>
+        </article>
+
+        <article class="kpi-card neutral">
+          <span class="kpi-label" data-i18n="kpi_breakdown">Attempt Breakdown</span>
+          <div class="kpi-chips-row">
+            <span class="chip-stat correct" id="kpi-correct-count">+0 Correct</span>
+            <span class="chip-stat wrong" id="kpi-wrong-count">-0 Wrong</span>
+            <span class="chip-stat skipped" id="kpi-skipped-count">0 Skipped</span>
+          </div>
+          <span class="kpi-sub" id="kpi-negative-loss">Negative Marks Lost: 0.00</span>
+        </article>
+      </div>
+
+      <!-- Subject & Topic Diagnostic Insights -->
+      <div class="diagnostics-grid">
+        <section class="diag-card" aria-labelledby="subject-breakdown-heading">
+          <div class="diag-header">
+            <h2 id="subject-breakdown-heading" data-i18n="section_subject_perf">Subject-Wise Performance &amp; Time</h2>
+            <span class="diag-hint" data-i18n="hint_subject_bars">Accuracy &amp; Net Marks</span>
+          </div>
+          <div class="subject-bars-list" id="subject-breakdown-list"></div>
+        </section>
+
+        <section class="diag-card" aria-labelledby="topic-insights-heading">
+          <div class="diag-header">
+            <h2 id="topic-insights-heading" data-i18n="section_topic_diag">Strong vs. Weak Topic Diagnostics</h2>
+            <span class="diag-hint" data-i18n="hint_actionable_focus">Priority Revision Focus</span>
+          </div>
+          <div class="topic-insights-split">
+            <div class="insight-bucket strong">
+              <h3 data-i18n="bucket_strong_topics">Strong Topics (&ge;75% Accuracy)</h3>
+              <ul class="insight-list" id="strong-topics-list"></ul>
+            </div>
+            <div class="insight-bucket weak">
+              <h3 data-i18n="bucket_weak_topics">Weak / Time-Heavy Topics</h3>
+              <ul class="insight-list" id="weak-topics-list"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Detailed Question-by-Question Review & Dual-Approach Solutions -->
+      <section class="solutions-section" aria-labelledby="solutions-heading">
+        <div class="solutions-header-bar">
+          <div>
+            <h2 id="solutions-heading" data-i18n="section_dual_solutions">Question-by-Question Analysis &amp; Dual-Approach Solutions</h2>
+            <p class="solutions-sub" data-i18n="subtitle_dual_solutions">
+              Compare foundational Step-by-Step Basic concepts with 30-second Competitive Exam Shortcuts.
+            </p>
+          </div>
+
+          <div class="solutions-controls no-print">
+            <div class="filter-pills" role="group" aria-label="Filter reviewed questions">
+              <button type="button" class="status-filter-btn active" data-filter="all" data-i18n="filter_all">All</button>
+              <button type="button" class="status-filter-btn" data-filter="incorrect" data-i18n="filter_wrong">Wrong</button>
+              <button type="button" class="status-filter-btn" data-filter="unattempted" data-i18n="filter_skipped">Skipped / Timeout</button>
+              <button type="button" class="status-filter-btn" data-filter="correct" data-i18n="filter_correct">Correct</button>
+            </div>
+
+            <div class="approach-global-toggle" role="group" aria-label="Global solution approach mode">
+              <button type="button" class="approach-mode-btn active" data-approach-view="dual" data-i18n="view_both">Both Methods</button>
+              <button type="button" class="approach-mode-btn" data-approach-view="shortcut" data-i18n="view_shortcut_only">Shortcut Focus</button>
+              <button type="button" class="approach-mode-btn" data-approach-view="basic" data-i18n="view_basic_only">Basic Focus</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="solutions-cards-stack" id="analysis-questions-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="pdf-toast no-print" id="pdf-status-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/analysisReport.js"></script>
+</body>
+</html>

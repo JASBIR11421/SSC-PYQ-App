@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC PYQ App — Quiz Engine Module</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="btn-ghost" id="btn-nav-back" aria-label="Previous">
+          &larr; <span data-i18n="nav_back">Previous</span>
+        </button>
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <div class="brand-logo">SSC</div>
+          <div class="brand-text">
+            <span class="brand-title" data-i18n="app_title">SSC PYQ Portal</span>
+            <span class="brand-sub" data-i18n="quiz_mode_subtitle">TCS Pattern Live Mock Engine</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="quiz-score-pill" id="quiz-live-score-pill" aria-live="polite">
+          <span class="score-label" data-i18n="quiz_live_score">Score</span>
+          <strong class="score-value" id="quiz-live-score">0.00</strong>
+          <span class="score-scheme">(+2 / -0.50)</span>
+        </div>
+
+        <div class="quiz-timer-pill" id="quiz-timer-pill" role="timer" aria-live="off">
+          <span class="timer-dot" aria-hidden="true"></span>
+          <span class="timer-label" data-i18n="quiz_time_left">Time</span>
+          <strong class="timer-value" id="quiz-timer-display">00:35</strong>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="quiz-engine-root">
+    <section class="quiz-workspace" id="quiz-view" aria-label="SSC PYQ Quiz Engine">
+      <div class="quiz-header-bar">
+        <div class="quiz-meta-left">
+          <span class="badge-exam" id="quiz-exam-badge">SSC CGL</span>
+          <span class="badge-subject" id="quiz-subject-badge">Quantitative Aptitude</span>
+          <span class="quiz-topic-tag" id="quiz-topic-label">Algebra</span>
+        </div>
+        <div class="quiz-meta-right">
+          <span class="marking-chip positive">+2.00 Correct</span>
+          <span class="marking-chip negative">-0.50 Wrong</span>
+          <span class="marking-chip neutral">0.00 Skipped</span>
+        </div>
+      </div>
+
+      <div class="quiz-progress-wrapper">
+        <div class="quiz-progress-labels">
+          <span id="quiz-progress-text">Question 1 of 10</span>
+          <span id="quiz-stats-inline">Correct: 0 &bull; Wrong: 0 &bull; Unattempted: 10</span>
+        </div>
+        <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" id="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <div class="quiz-grid-layout">
+        <article class="quiz-question-card" id="quiz-question-card">
+          <div class="q-card-top">
+            <div class="q-number-group">
+              <span class="q-number-pill" id="quiz-q-number">Q1</span>
+              <span class="q-difficulty-badge" id="quiz-q-difficulty">Moderate</span>
+            </div>
+            <div class="q-timer-bar-mini" title="Per-question countdown progress">
+              <div class="q-timer-bar-fill" id="quiz-q-timer-bar"></div>
+            </div>
+          </div>
+
+          <div class="quiz-question-stem" id="quiz-question-stem">
+            Loading question...
+          </div>
+
+          <div class="quiz-options-list" id="quiz-options-list" role="radiogroup" aria-label="Answer choices"></div>
+
+          <div class="quiz-feedback-banner" id="quiz-feedback-banner" hidden aria-live="polite">
+            <div class="feedback-header">
+              <span class="feedback-icon" id="quiz-feedback-icon"></span>
+              <strong class="feedback-title" id="quiz-feedback-title"></strong>
+              <span class="feedback-delta" id="quiz-feedback-delta"></span>
+            </div>
+            <p class="feedback-explanation" id="quiz-feedback-explanation"></p>
+          </div>
+
+          <div class="quiz-actions-footer">
+            <div class="quiz-nav-group">
+              <button type="button" class="btn-secondary" id="btn-quiz-prev" disabled>
+                &larr; <span data-i18n="quiz_prev">Previous</span>
+              </button>
+              <button type="button" class="btn-ghost" id="btn-quiz-mark-review">
+                <span data-i18n="quiz_mark_review">Mark for Review</span>
+              </button>
+            </div>
+
+            <div class="quiz-primary-group">
+              <button type="button" class="btn-primary" id="btn-quiz-next">
+                <span data-i18n="quiz_next">Save &amp; Next</span> &rarr;
+              </button>
+              <button type="button" class="btn-submit-test" id="btn-quiz-submit">
+                <span data-i18n="quiz_submit_test">Submit Test</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="quiz-sidebar" aria-label="Question Palette and Score Summary">
+          <div class="palette-card">
+            <h3 class="palette-title" data-i18n="quiz_live_scorecard">Real-Time SSC Scorecard</h3>
+            <div class="scorecard-mini-grid">
+              <div class="sc-box total">
+                <span class="sc-val" id="sc-net-score">0.00</span>
+                <span class="sc-lbl" data-i18n="quiz_net_marks">Net Marks</span>
+              </div>
+              <div class="sc-box correct">
+                <span class="sc-val" id="sc-correct-count">0</span>
+                <span class="sc-lbl" data-i18n="quiz_correct">Correct (+2)</span>
+              </div>
+              <div class="sc-box wrong">
+                <span class="sc-val" id="sc-wrong-count">0</span>
+                <span class="sc-lbl" data-i18n="quiz_wrong">Wrong (-0.5)</span>
+              </div>
+              <div class="sc-box skipped">
+                <span class="sc-val" id="sc-unattempted-count">0</span>
+                <span class="sc-lbl" data-i18n="quiz_skipped">Unattempted</span>
+              </div>
+            </div>
+
+            <div class="palette-divider"></div>
+
+            <div class="palette-header-row">
+              <h4 class="palette-subtitle" data-i18n="quiz_palette">Question Palette</h4>
+              <span class="palette-hint" id="quiz-total-elapsed">00:00</span>
+            </div>
+
+            <div class="palette-legend">
+              <span class="legend-item"><i class="dot correct"></i> <span data-i18n="legend_correct">Correct</span></span>
+              <span class="legend-item"><i class="dot wrong"></i> <span data-i18n="legend_wrong">Wrong</span></span>
+              <span class="legend-item"><i class="dot review"></i> <span data-i18n="legend_review">Review</span></span>
+              <span class="legend-item"><i class="dot timeout"></i> <span data-i18n="legend_timeout">Time Out</span></span>
+            </div>
+
+            <div class="question-palette-grid" id="quiz-palette-grid" role="navigation" aria-label="Jump to question"></div>
+
+            <button type="button" class="btn-submit-test full-width" id="btn-sidebar-submit">
+              <span data-i18n="quiz_final_submit">Finish &amp; Submit Test</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="quiz-modal-backdrop" id="quiz-submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title" hidden>
+      <div class="quiz-modal-card">
+        <div class="modal-header">
+          <h3 id="submit-modal-title" data-i18n="modal_submit_title">Submit Final SSC Mock Test?</h3>
+          <button type="button" class="modal-close-btn" id="btn-modal-close" aria-label="Close">&times;</button>
+        </div>
+        <p class="modal-desc" data-i18n="modal_submit_desc">
+          Once submitted, timers will lock and your final SSC scorecard and detailed solutions will be generated.
+        </p>
+        <div class="modal-summary-grid" id="modal-submit-summary"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btn-modal-cancel" data-i18n="modal_continue_test">Continue Test</button>
+          <button type="button" class="btn-submit-test" id="btn-modal-confirm-submit" data-i18n="modal_confirm_submit">Confirm &amp; View Result</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/quizEngine.js"></script>
+</body>
+</html>
